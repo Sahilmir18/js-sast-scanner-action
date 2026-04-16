@@ -1,0 +1,23 @@
+# action.yml
+name: 'Custom JavaScript SAST Scanner'
+description: 'A custom SAST scanner that checks JavaScript/React code for insecure patterns based on a configurable ruleset.'
+author: 'Mir Sahil'
+
+# Define inputs for your action. This makes it flexible for users.
+inputs:
+  scan-directory:
+    description: 'The directory to scan for JavaScript files, relative to the repository root.'
+    required: true
+    default: '.' # Default to scanning the entire repository
+
+# Define how the action runs. We will use Docker for maximum portability.
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  # The inputs are passed as arguments to the Docker container's entrypoint
+  args:
+    - ${{ inputs.scan-directory }}
+
+branding:
+  icon: 'shield'
+  color: 'red'
