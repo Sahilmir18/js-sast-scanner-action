@@ -1,0 +1,11 @@
+# Dockerfile
+
+# Start from a lightweight, official Python base image
+FROM python:3.9-slim
+
+# Copy all your action's files into the root of the container's filesystem
+COPY . /
+
+# The ENTRYPOINT is the command that will be executed when the container starts.
+# It will automatically receive the 'args' from action.yml (the scan_directory)
+ENTRYPOINT ["python", "/scanner.py"]
